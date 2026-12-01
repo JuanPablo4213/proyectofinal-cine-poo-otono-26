@@ -71,9 +71,9 @@ public class DetalleControlador extends ControladorBase {
             progreso.setVisible(false);
             if (_peliculaLocal == null) {
                 lblTitulo.setText("No se pudo cargar la película");
+                lblEstado.setText(error.getMessage());
+                lblEstado.getStyleClass().setAll("label", "mensaje-error");
             }
-            lblEstado.setText(error.getMessage());
-            lblEstado.getStyleClass().setAll("label", "mensaje-error");
             actualizarEstado();
         });
         actualizarEstado();

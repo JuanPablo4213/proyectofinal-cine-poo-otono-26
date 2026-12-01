@@ -46,6 +46,7 @@ public class CarteleraControlador extends ControladorBase {
         tglCartelera.setToggleGroup(_grupo);
         tglProximamente.setToggleGroup(_grupo);
         tglPopulares.setSelected(true);
+        lblTitulo.setMinWidth(javafx.scene.layout.Region.USE_PREF_SIZE);
         cmbGenero.getItems().add(TODOS);
         cmbGenero.setValue(TODOS);
         cmbGenero.setOnAction(e -> mostrarPeliculas());
@@ -103,11 +104,29 @@ public class CarteleraControlador extends ControladorBase {
             mostrarPeliculas();
         }, error -> {
             progreso.setVisible(false);
-            panelPeliculas.getChildren().clear();
-            lblPagina.setText("");
-            lblMensaje.setText(error.getMessage());
-            lblMensaje.getStyleClass().setAll("label", "mensaje-error");
+            mostrarCarteleraLocal(error.getMessage());
         });
+    }
+
+    private void mostrarCarteleraLocal(String motivo) {
+        List<POJOPelicula> locales;
+        try {
+            locales = _seccion == Seccion.BUSQUEDA
+                    ? ctx.peliculas().buscar(List.of(new cinemex.modelo.peliculas.FiltroTitulo(_textoBusqueda)))
+                    : ctx.peliculas().listarCartelera();
+        } catch (RuntimeException e) {
+            locales = List.of();
+        }
+        _paginaActual = null;
+        panelPeliculas.getChildren().clear();
+        for (POJOPelicula p : locales) {
+            panelPeliculas.getChildren().add(Tarjetas.tarjeta(p, () -> abrirDetalle(p)));
+        }
+        lblPagina.setText("");
+        lblTitulo.setText(locales.isEmpty() ? tituloSeccion() : "Cartelera de mi cine");
+        lblMensaje.setText(locales.isEmpty() ? motivo
+                : "La API de películas no responde. Se muestran las películas de tu cine.");
+        lblMensaje.getStyleClass().setAll("label", "mensaje-error");
     }
 
     private void mostrarPeliculas() {

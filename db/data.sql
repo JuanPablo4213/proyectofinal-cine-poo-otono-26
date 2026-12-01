@@ -50,8 +50,8 @@ ORDER BY s.id, f.n, c.n;
 -- Películas de ejemplo (tmdb_id reales). El póster y los demás datos se completan
 -- desde TMDB cuando el administrador abre la película y presiona "Actualizar desde TMDB".
 INSERT INTO peliculas (id, tmdb_id, titulo, sinopsis, duracion_min, clasificacion, poster_path, fecha_estreno, en_cartelera) VALUES
-(1, 693134,  'Dune: Parte dos', 'Paul Atreides se une a los Fremen y busca venganza contra quienes destruyeron a su familia.', 166, 'B',  NULL, '2024-02-29', TRUE),
-(2, 1022789, 'IntensaMente 2',  'Riley entra a la adolescencia y nuevas emociones llegan al cuartel general.',                96, 'AA', NULL, '2024-06-13', TRUE);
+(1, 693134,  'Dune: Parte dos', 'Paul Atreides se une a los Fremen y busca venganza contra quienes destruyeron a su familia.', 166, 'B',  '/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg', '2024-02-29', TRUE),
+(2, 1022789, 'IntensaMente 2',  'Riley entra a la adolescencia y nuevas emociones llegan al cuartel general.',                96, 'AA', '/vpnVM9B6NMmQpWeZvzLvDESb2QY.jpg', '2024-06-13', TRUE);
 
 INSERT INTO pelicula_genero (pelicula_id, genero_id) VALUES
 (1, 878), (1, 12), (2, 16), (2, 10751), (2, 35);
